@@ -42,7 +42,7 @@ build_deps:
 name: persistenceCore
 server_name: persistenceCore
 version: 0.2.3
-commit: 056ee2c
+commit: ac991cc
 build_tags: netgo,ledger
 go: go version go1.17.7 linux/amd64
 build_deps:
