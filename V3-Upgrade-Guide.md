@@ -5,7 +5,7 @@ This upgrade is a large feature upgrade to Persistence chain. It brings in [cosm
 The feature of this upgrade are:
 * Fixing snapshot and `upgrade-info.json` directories. (More details below)
 * Windows support for persistence chain being deprecated due to wasm integration
-* Upgrade go (v1.18) and cosmos-sdk (v0.45.6) versions
+* Upgrade go (`v1.18`) and cosmos-sdk (`v0.45.6`) versions
 
 See more in [release](https://github.com/persistenceOne/persistenceCore/releases/tag/v3.0.1) details
 
