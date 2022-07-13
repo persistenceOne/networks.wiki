@@ -37,7 +37,7 @@ mkdir -p $HOME/.persistenceCore/bin  # temporarily store v3 binary here
 
 git clone https://github.com/persistenceOne/persistenceCore.git
 git checkout v3.0.1
-make build
+VERSION=3.0.1 make build
 
 cp build/persistenceCore ~/.persistenceCore/bin/persistenceCore
 ```
