@@ -4,10 +4,27 @@ This upgrade is a large feature upgrade to Persistence chain. It brings in [cosm
 
 The feature of this upgrade are:
 * Fixing snapshot and `upgrade-info.json` directories. (More details below)
-* Windows support for persistence chain being deprecated due to wasm integration
+* Windows and ARM support for persistence chain being deprecated due to wasm integration
 * Upgrade go (`v1.18`) and cosmos-sdk (`v0.45.6`) versions
 
 See more in [release](https://github.com/persistenceOne/persistenceCore/releases/tag/v3.0.1) details
+
+### Setup for running WASM
+We currently only support Intel/AMD64 CPUs and OSX or Linux. For Linux, the standard build commands work for glibc systems (Ubuntu, Debian, CentOS, etc). If you wish to compile for a muslc based system (like alpine), you need to compile a static library wasmvm locally and compile go with the muslc build tag.
+
+This limit comes from the Rust dll we use to run the wasm code, which comes from wasmvm. There are open issues for adding ARM support, and adding Windows support. However, these issues are not high on the roadmap and unless you are championing them, please count on the current limits for the near future.
+
+On the nodes, please install Rust on linux, follow the steps [here](https://docs.cosmwasm.com/docs/1.0/getting-started/installation#installing-rust-in-linux-and-mac) or step bellow
+First, [install rustup](https://rustup.rs/). Once installed, make sure you have the wasm32 target:
+```
+rustup default stable
+cargo version
+# If this is lower than 1.55.0+, update
+rustup update stable
+
+rustup target list --installed
+rustup target add wasm32-unknown-unknown
+```
 
 ### Getting prepared for the upgrade
 Need a check that the data directory for snapshots and the upgrade handler is the correct one. This can be checked by running commands
@@ -42,6 +59,7 @@ cp $HOME/data/upgrade-info.json $HOME/.persistenceCore/data
 ```
 
 ## Steps for upgrade
+* Verify the nodes have installed in the above setup for [wasm and rust](https://github.com/persistenceOne/networks/wiki/V3-Upgrade-Guide#setup-for-running-wasm)
 * Verify you are currently running version `v0.2.3` of persistenceCore.
 * Wait till the chain comes to halt at the upgrade height. Logs will show need for v3 after height.
 * Stop the chain once halted
