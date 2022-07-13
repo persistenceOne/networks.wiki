@@ -110,3 +110,22 @@ Important: A social consensus decision to skip the upgrade will be based solely 
 
 ## Communications
 Operators are encouraged to join the [`#validators-lobby`](https://discord.gg/hwbynVYDZ7) channel of the Persistence Community Discord. This channel is the primary communication tool for operators to ask questions, report upgrade status, report technical issues, and to build social consensus should the need arise.
+
+## Troubleshooting
+### GCC error while building
+For ledger support, if error encountered, then we suggest to install gcc via build essentials
+```
+Makefile:42: *** gcc not installed for ledger support, please install or set LEDGER_ENABLED=false.  Stop.
+```
+Run
+```
+sudo apt update
+sudo apt install build-essential
+```
+
+### go not found
+When encountering go error, if go was not previously installed on the node
+```
+/bin/sh: 1: go: not found
+```
+then follow the [steps to install go](https://go.dev/doc/install) `v1.18`
