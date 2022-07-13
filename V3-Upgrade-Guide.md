@@ -14,7 +14,8 @@ We currently only support Intel/AMD64 CPUs and OSX or Linux. For Linux, the stan
 
 This limit comes from the Rust dll we use to run the wasm code, which comes from wasmvm. There are open issues for adding ARM support, and adding Windows support. However, these issues are not high on the roadmap and unless you are championing them, please count on the current limits for the near future.
 
-On the nodes, please install Rust on linux, follow the steps [here](https://docs.cosmwasm.com/docs/1.0/getting-started/installation#installing-rust-in-linux-and-mac) or step bellow
+On the nodes, please install Rust on linux, follow the steps [here](https://docs.cosmwasm.com/docs/1.0/getting-started/installation#installing-rust-in-linux-and-mac) or step bellow.
+
 First, [install rustup](https://rustup.rs/). Once installed, make sure you have the wasm32 target:
 ```
 rustup default stable
