@@ -11,23 +11,10 @@ See more in [release](https://github.com/persistenceOne/persistenceCore/releases
 
 ## Getting prepared for the upgrade
 
-### Setup for running WASM
+### Requirements for running WASM
 We currently only support Intel/AMD64 CPUs and OSX or Linux. For Linux, the standard build commands work for glibc systems (Ubuntu, Debian, CentOS, etc). If you wish to compile for a muslc based system (like alpine), you need to compile a static library wasmvm locally and compile go with the muslc build tag.
 
 This limit comes from the Rust dll we use to run the wasm code, which comes from wasmvm. There are open issues for adding ARM support, and adding Windows support. However, these issues are not high on the roadmap and unless you are championing them, please count on the current limits for the near future.
-
-On the nodes, please install Rust on linux, follow the steps [here](https://docs.cosmwasm.com/docs/1.0/getting-started/installation#installing-rust-in-linux-and-mac) or step bellow.
-
-First, [install rustup](https://rustup.rs/). Once installed, make sure you have the wasm32 target:
-```
-rustup default stable
-cargo version
-# If this is lower than 1.55.0+, update
-rustup update stable
-
-rustup target list --installed
-rustup target add wasm32-unknown-unknown
-```
 
 ### Generate v3 binary
 To prepare for the upgrade, you need to create some folders, and build and install the new binary.
