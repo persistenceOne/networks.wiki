@@ -112,6 +112,13 @@ Important: A social consensus decision to skip the upgrade will be based solely 
 Operators are encouraged to join the [`#validators-lobby`](https://discord.gg/hwbynVYDZ7) channel of the Persistence Community Discord. This channel is the primary communication tool for operators to ask questions, report upgrade status, report technical issues, and to build social consensus should the need arise.
 
 ## Troubleshooting
+### make not found
+If make is not installed in the system run
+```
+sudo apt update
+sudo apt install make
+```
+
 ### GCC error while building
 For ledger support, if error encountered, then we suggest to install gcc via build essentials
 ```
