@@ -9,6 +9,8 @@ The feature of this upgrade are:
 
 See more in [release](https://github.com/persistenceOne/persistenceCore/releases/tag/v3.0.1) details
 
+## Getting prepared for the upgrade
+
 ### Setup for running WASM
 We currently only support Intel/AMD64 CPUs and OSX or Linux. For Linux, the standard build commands work for glibc systems (Ubuntu, Debian, CentOS, etc). If you wish to compile for a muslc based system (like alpine), you need to compile a static library wasmvm locally and compile go with the muslc build tag.
 
@@ -27,8 +29,21 @@ rustup target list --installed
 rustup target add wasm32-unknown-unknown
 ```
 
-### Getting prepared for the upgrade
-Need a check that the data directory for snapshots and the upgrade handler is the correct one. This can be checked by running commands
+### Generate v3 binary
+To prepare for the upgrade, you need to create some folders, and build and install the new binary.
+
+```bash
+mkdir -p $HOMEE/.persistenceCore/bin  # temporarily store v3 binary here
+
+git clone https://github.com/persistenceOne/persistenceCore.git
+git checkout v3.0.1
+make build
+
+cp build/persistenceCore ~/.persistenceCore/bin/persistenceCore
+```
+
+### Check upgrade info directory
+Need a check that the data directory for snapshots and the upgrade handler is the correct one. This can be checked by running commands.
 
 ```bash
 .$HOME/
@@ -64,8 +79,8 @@ cp $HOME/data/upgrade-info.json $HOME/.persistenceCore/data
 * Verify you are currently running version `v0.2.3` of persistenceCore.
 * Wait till the chain comes to halt at the upgrade height. Logs will show need for v3 after height.
 * Stop the chain once halted
-* Download new binaries from https://github.com/persistenceOne/persistenceCore/releases/tag/v3.0.1
-* Replace old binary with new binary
+* Use the binary created in the [step](https://github.com/persistenceOne/networks/wiki/V3-Upgrade-Guide#generate-v3-binary)
+* Replace old binary with new binary `$HOME/.persistenceCore/bin/persistenceCore`
 * Verify version of persistenceCore is `v3.0.1`
 * Important step: Copy the upgrade info to correct directories. (if `--home` was not used for running persistenceCore v0.2.*)
 ```
