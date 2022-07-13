@@ -33,7 +33,7 @@ rustup target add wasm32-unknown-unknown
 To prepare for the upgrade, you need to create some folders, and build and install the new binary.
 
 ```bash
-mkdir -p $HOMEE/.persistenceCore/bin  # temporarily store v3 binary here
+mkdir -p $HOME/.persistenceCore/bin  # temporarily store v3 binary here
 
 git clone https://github.com/persistenceOne/persistenceCore.git
 git checkout v3.0.1
