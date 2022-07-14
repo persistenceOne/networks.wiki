@@ -62,7 +62,6 @@ cp $HOME/data/upgrade-info.json $HOME/.persistenceCore/data
 ```
 
 ## Steps for upgrade
-* Verify the nodes have installed in the above setup for [wasm and rust](https://github.com/persistenceOne/networks/wiki/V3-Upgrade-Guide#setup-for-running-wasm)
 * Verify you are currently running version `v0.2.3` of persistenceCore.
 * Wait till the chain comes to halt at the upgrade height. Logs will show need for v3 after height.
 * Stop the chain once halted
